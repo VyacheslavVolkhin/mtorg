@@ -26,28 +26,33 @@ document.addEventListener('DOMContentLoaded', () => {
 		
 		const formatValue = (val) => {
 			const decimals = (dataStepRaw.split(decimalSeparator)[1] || '').length;
-			return val.toFixed(decimals) + dataUnit;
+			if (window.innerWidth < 1024) {
+				if (counter.classList.contains('type-small-mobile')) {
+					return val.toFixed(decimals);
+				} else {
+					return val.toFixed(decimals) + dataUnit;
+				}
+			} else {
+				return val.toFixed(decimals) + dataUnit;
+			}
 		};
 
 		
 		const updateButtons = (val) => {
-			if (val <= dataMin) {
-				btnMinus.classList.add('button-disabled');
-				//counter set min
-				plusAction();
-				clearInterval(intervalId);
-				btnMinus.classList.remove('button-disabled');
-				if (btnMinus.closest('.tile-action-wrap').querySelector('.btn.active')) {
-					btnMinus.closest('.tile-action-wrap').querySelector('.btn.active').classList.remove('active');
-				}
-			} else {
-				btnMinus.classList.remove('button-disabled');
-			}
+			
 
 			if (val >= dataMax) {
 				btnPlus.classList.add('button-disabled');
 			} else {
 				btnPlus.classList.remove('button-disabled');
+			}
+
+			if (val <= dataMin) {
+				clearInterval(intervalId);
+				plusAction()
+				if (btnMinus.closest('.js-counter-wrap').querySelector('.btn.active')) {
+					btnMinus.closest('.js-counter-wrap').querySelector('.btn.active').classList.remove('active');
+				}
 			}
 		};
 
@@ -109,6 +114,25 @@ document.addEventListener('DOMContentLoaded', () => {
 			if (currentValue < dataMin) currentValue = dataMin;
 			input.value = formatValue(currentValue);
 			updateButtons(currentValue);
+
+			/*
+
+			if (val <= dataMin) {
+				if (btnMinus.closest('.tile-action-wrap').querySelector('.btn.active')) {
+					btnMinus.closest('.tile-action-wrap').querySelector('.btn.active').classList.remove('active');
+
+
+					//counter set min
+					plusAction()
+					clearInterval(intervalId);
+					btnMinus.classList.remove('button-disabled');
+					
+					
+				}
+			}
+			
+			*/
+			
 		}
 		btnPlus.addEventListener('click', plusAction);
 		btnMinus.addEventListener('click', minusAction);
