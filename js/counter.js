@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		
 		const updateButtons = (val) => {
-			if (val <= dataMin) {
+			if (val < dataMin) {
 				btnMinus.classList.add('button-disabled');
 				//counter set min
 				plusAction();
